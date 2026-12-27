@@ -30,7 +30,7 @@ dependencies:
       type: service
     version: 1.7.19~2
   espressif/dl_fft:
-    component_hash: 965be7152132b365061abf5fc5fc7b85e525f73b94a204cdda61cfe9572c0d77
+    component_hash: 9b7287ae3e8a23ec55b7ce325cdbf9f9c06243eacacbea77235220ca95f30ca0
     dependencies:
     - name: idf
       require: private
@@ -38,7 +38,7 @@ dependencies:
     source:
       registry_url: https://components.espressif.com
       type: service
-    version: 0.8.0
+    version: 0.8.1
   espressif/esp-dl:
     component_hash: bec531351a359de9f49f7bad90038e5328a24d004da56d0a27731f9448ce7af8
     dependencies:
@@ -54,7 +54,7 @@ dependencies:
       require: private
       version: '*'
     source:
-      registry_url: https://components.espressif.com
+      registry_url: https://components.espressif.com/
       type: service
     targets:
     - esp32
@@ -156,7 +156,7 @@ dependencies:
       type: service
     version: 1.1.1
   espressif/esp_diagnostics:
-    component_hash: f91cd5bd3d6a9be134d7196bdecd5336825ab3fa37eab482647b07a6dabaa842
+    component_hash: 82848ef3c9530b6f545c3c591c1be0aab453ef6f959618dc01288a5dbe9acd05
     dependencies:
     - name: espressif/rmaker_common
       registry_url: https://components.espressif.com
@@ -168,7 +168,7 @@ dependencies:
     source:
       registry_url: https://components.espressif.com/
       type: service
-    version: 1.3.4
+    version: 1.4.0
   espressif/esp_insights:
     component_hash: 102d0a141d5123a5ebb827832f73fcc4135aefed6c38fca98e7b655bd18735c5
     dependencies:
@@ -322,7 +322,7 @@ dependencies:
       type: service
     version: 1.3.3
   espressif/esp_secure_cert_mgr:
-    component_hash: 0b83e150f48d6839f0a0a8753850be55a51cc298cfca7658f21d355d5f41dd67
+    component_hash: fbd4c1b2bd6e6ad0aff2c098912c1939659cc0602cb580cdf250da9171ddb6d5
     dependencies:
     - name: idf
       require: private
@@ -330,7 +330,7 @@ dependencies:
     source:
       registry_url: https://components.espressif.com
       type: service
-    version: 2.9.3
+    version: 2.9.4
   espressif/jsmn:
     component_hash: d80350c41bbaa827c98a25b6072df00884e72f54885996fab4a4f0aebce6b6c3
     dependencies:
@@ -372,7 +372,7 @@ dependencies:
       type: service
     version: 1.0.22~1
   espressif/mdns:
-    component_hash: 2fa43caa78cc170842255bc7bf71f306bc815cae12e9496bfb12372423019ac7
+    component_hash: 29c9a54a0ac5bc47ef6bc6fad0e25562e93e4daba858a9742b7a8e3c3077503f
     dependencies:
     - name: idf
       require: private
@@ -380,7 +380,7 @@ dependencies:
     source:
       registry_url: https://components.espressif.com/
       type: service
-    version: 1.15.1
+    version: 1.16.1
   espressif/network_provisioning:
     component_hash: ef2e10182fd1861e68b821491916327c25416ca7ae70e5a6e43313dbc71fe993
     dependencies:
@@ -399,7 +399,7 @@ dependencies:
       type: service
     version: 0.1.0~2
   espressif/rmaker_cmd_resp:
-    component_hash: 343ccd5d3a2789ecb241f9de5ac7f67fc39db126c1af139116a20c9a6e3669f3
+    component_hash: 6ba58771f5dec4e79529c7119bef949c12657243fe808795e1999371a04d4bfc
     dependencies:
     - name: idf
       require: private
@@ -407,9 +407,9 @@ dependencies:
     source:
       registry_url: https://components.espressif.com
       type: service
-    version: 1.0.0
+    version: 1.0.1
   espressif/rmaker_common:
-    component_hash: 233e1dba9050aa1977c5b3608d72281a85edc48d732555958c5c972c0cd7b0d1
+    component_hash: 78930038a9949c5cd547dd7cb7d425c99bd76896fdc4dae604bcadfbde66cf12
     dependencies:
     - name: espressif/mqtt
       registry_url: https://components.espressif.com
@@ -420,7 +420,7 @@ dependencies:
     - name: espressif/rmaker_cmd_resp
       registry_url: https://components.espressif.com
       require: private
-      version: ^1.0.0
+      version: ^1.0.1
     - name: espressif/rmaker_common_events
       registry_url: https://components.espressif.com
       require: private
@@ -447,7 +447,7 @@ dependencies:
     source:
       registry_url: https://components.espressif.com/
       type: service
-    version: 1.13.0
+    version: 1.13.1
   espressif/rmaker_common_events:
     component_hash: 3cd947e1e97c3c391087f0f82167c830dd20dd852e36db3c918f9bbff484b2ff
     dependencies:
@@ -531,6 +531,7 @@ dependencies:
 direct_dependencies:
 - chmorgan/esp-libhelix-mp3
 - espressif/cbor
+- espressif/esp-dl
 - espressif/esp-dsp
 - espressif/esp-modbus
 - espressif/esp-sr
@@ -551,6 +552,6 @@ direct_dependencies:
 - espressif/rmaker_common
 - idf
 - joltwallet/littlefs
-manifest_hash: 0651ace1ae0494d62434957737e1e96c96f562d9f0afc19a7014bb249f2cdd55
+manifest_hash: 2ac15c05cd0fbb9abc7c648b8e3c73b6bdd43697a5823f27f6ceb0cecb44f8e5
 target: esp32s3
 version: 2.0.0

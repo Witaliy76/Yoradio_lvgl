@@ -7,3 +7,7 @@ dependencies:
   # Семейство FT5x06 (FT6336U на VIEWE). 1.1.1 требует esp_lcd_touch ^1.2.0.
   espressif/esp_lcd_touch_ft5x06:
     version: "==1.1.1"
+
+  # Pin esp-dl to the previously accepted release; esp-sr 2.6.0 requires compile_register.cmake.
+  espressif/esp-dl:
+    version: "==3.3.15"

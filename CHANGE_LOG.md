@@ -4,6 +4,8 @@ Intermediate releases inside a major Beta. Major milestones stay in `README.md`.
 
 ## 0.9.434m-r2-lvgl-beta.3.10 — 2026-11-25
 
+- Build maintenance (2026-12-27): pin `espressif/esp-dl` to `3.3.15` for compatibility with `esp-sr` 2.6.0; refresh `dependencies.lock`. A fresh environment had selected 3.3.18 and failed during CMake configuration. Linux build verified on ESP-IDF 5.5.5 / Arduino 3.3.12; no firmware source or SDK change.
+
 - Added VIEWE UEDX48480040E-WB-A (GC9503 4" 480×480, FT6336U touch) as a second supported board, built from source: display, touch, SD playback and an external I2S DAC; wiring guide in `README_UEDX48480040.md`.
 - Reworked the hardware layer for several boards: board profiles with tested defaults and declared shared pins, one place that maps a board to its display and touch drivers; retired the `DSP_MODEL` / `TS_MODEL` selectors.
 - Renamed the build environment to `S3_N16R8` (one environment for the ESP32-S3 N16R8 family) and started tracking `dependencies.lock`.
