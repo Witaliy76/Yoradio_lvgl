@@ -12,7 +12,7 @@ The project is based on [e2002/yoradio](https://github.com/e2002/yoradio); the c
 >
 > **Stable version on `main`:** `0.9.434m-r2-lvgl-beta.3.01`
 >
-> **Ready packages in `build_bin/`:** `0.9.434m-r2-lvgl-beta.3.01` for ESP32-4848S040; they do not include the beta.3.02–beta.3.10 changes
+> **Ready packages in `build_bin/`:** `0.9.434m-r2-lvgl-beta.3.10` for ESP32-4848S040 (2026-12-27 night_build snapshot; build verified, these exact binaries have not been tested on hardware)
 >
 > **Validated boards:** ESP32-4848S040; VIEWE UEDX48480040E-WB-A (build from source only)
 
@@ -225,7 +225,7 @@ Wake from the GT911 touchscreen in Deep Sleep is not supported. Wake through the
 
 ## Web UI and Appearance
 
-The Web UI is available at `http://<device-IP>/` (the IP is shown on Info): playback control, the Media Library, the Internet station list, behavior settings, Appearance, and firmware updates. The current `index.html` and `script.js` are replaced with `POST /webboard`. Historical `build_bin/` packages still open the older page.
+The Web UI is available at `http://<device-IP>/` (the IP is shown on Info): playback control, the Media Library, the Internet station list, behavior settings, Appearance, and firmware updates. The current `index.html` and `script.js` are replaced with `POST /webboard`. The ready `build_bin/` packages on this branch include the current Web UI and assets.
 
 ![Web UI: Appearance icon](readme/english/webui-appearance-entry.png)
 
@@ -346,7 +346,7 @@ Why those defaults exist:
 Additional notes:
 
 - ESP32-S3 and ESP32-P4 are independent build profiles. The current `sdkconfig.defaults` are adopted for the S3 family (`env:S3_N16R8`); a P4 build needs its own defaults and does not inherit them silently.
-- The Windows build is device-verified. Building on Linux/macOS has not been verified yet — that is a deferred portability task, not a known firmware bug.
+- The Windows build was verified previously on the device. Clean Linux builds of night_build were verified on 2026-12-27 (RU/EN/PL/SK). macOS builds have not yet been verified.
 - Everything above applies only to building from source. Ready-to-flash files in `build_bin/` are already built with the intended profile.
 - Interface language is set in `src/myoptions.h` via `L10N_LANGUAGE`: `RU`, `EN`, `PL`, or `SK`. There is no runtime language switch.
 - A normal build embeds two ready TTF files from [src/src/lvgl_ui/fonts/](src/src/lvgl_ui/fonts/) (`readme_fonts.md`) into application Flash. You do not need to generate fonts by hand, install fontTools, or upload a factory TTF through LittleFS. Optional user text is uploaded separately through the Web UI to the device (`/fonts/user.ttf`); samples in [fonts/samples/](fonts/samples/) are not part of the firmware.

@@ -4,7 +4,7 @@
 
 Hardware guide for ESP32-4848S040, the board supported in the public YoRadio LVGL beta: specifications, audio, configuration, ready-to-flash packages, and wiring notes. Interface, themes, and Web UI are described in the [main English README](readme_english.md).
 
-Stable version on `main`: `0.9.434m-r2-lvgl-beta.3.01`. `night_build` sources: `0.9.434m-r2-lvgl-beta.3.10` (the `YOVERSION` string, not a GitHub Release). The packages below are the historical beta.3 line.
+Stable version on `main`: `0.9.434m-r2-lvgl-beta.3.01`. `night_build` sources: `0.9.434m-r2-lvgl-beta.3.10` (the `YOVERSION` string, not a GitHub Release). The packages below are the beta.3.10 night_build snapshot of 2026-12-27.
 
 <p align="center">
   <img src="readme/english/device-front.jpg" alt="ESP32-4848S040 with the YoRadio interface" width="450">
@@ -102,7 +102,7 @@ Serial line `wiring: custom` means the flag is on. `backlight-gpio` is printed t
 
 ## Ready-to-flash packages
 
-Ready packages for the beta.3 line are in [build_bin/4848S040/](build_bin/4848S040/) for **RU**, **EN**, **PL**, and **SK**. They are a historical set, not a firmware build of the current `night_build` sources. Exact checksums and the exact source commit for each package are listed in the README inside the corresponding language directory. These packages are not a GitHub Release of `beta.3.06`.
+Ready packages for the beta.3 line are in [build_bin/4848S040/](build_bin/4848S040/) for **RU**, **EN**, **PL**, and **SK**. They are builds of the current `night_build` sources; these exact binaries have not been hardware-tested. Exact checksums and the exact source commit for each package are listed in the README inside the corresponding language directory. These packages are not a GitHub Release.
 
 Each language folder contains:
 
@@ -220,7 +220,7 @@ Factory wiring of ESP32-4848S040. The full display and touch map is in the [boar
 | Physical MUTE button (`BTN_MUTE`, optional) | 255 — unused by default |
 | Amplifier MUTE/enable output (`MUTE_PIN`, optional) | 255 — unused by default |
 
-In the current sources SD is switched by `YORADIO_SD_ENABLE` in `src/myoptions.h` and by the Board Profile slot. The ordinary environment is `[env:S3_N16R8]`. `YORADIO_STORAGE_OWNER_ENABLED` is an internal build flag. Do not use `USE_SD`, `SDC_CS`, or the legacy SDManager. The lines are DAT0 41, CS 42, CMD/SDA 47, and CLK/SCK 48. GPIO 47/48 are taken for the 400 kHz entry, released before Type9, and taken again for the 20 MHz runtime mount. Details are in the [Storage Contract](src/src/platform/storage/README.md). Historical `build_bin/` packages do not contain this path.
+In the current sources SD is switched by `YORADIO_SD_ENABLE` in `src/myoptions.h` and by the Board Profile slot. The ordinary environment is `[env:S3_N16R8]`. `YORADIO_STORAGE_OWNER_ENABLED` is an internal build flag. Do not use `USE_SD`, `SDC_CS`, or the legacy SDManager. The lines are DAT0 41, CS 42, CMD/SDA 47, and CLK/SCK 48. GPIO 47/48 are taken for the 400 kHz entry, released before Type9, and taken again for the 20 MHz runtime mount. Details are in the [Storage Contract](src/src/platform/storage/README.md). The updated `build_bin/` packages on this branch include this path.
 
 **MUTE.** `BTN_MUTE` is an optional physical button to GND with an internal pull-up. `MUTE_PIN` is an independent optional GPIO output for mute/enable of an external amplifier (not the same signal as the button). Both lines are disabled by default (`255`) on ESP32-4848S040. If the amplifier needs a hardware mute/enable line, set the GPIO in `src/myoptions.h`. The build does not check whether that GPIO collides with the display, touch, I2S, USB, BOOT, or SD. Compare the number with the profile map and your schematic. This text does not assign a free GPIO.
 

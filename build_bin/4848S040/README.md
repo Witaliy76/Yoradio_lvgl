@@ -3,13 +3,13 @@
 # YoRadio 4848S040 — прошивка
 
 Плата: **ESP32-4848S040** (ST7701S RGB, 480×480, 4.0"), окружение PlatformIO
-`[env:4848S040]`, board `esp32s3_n16r8` (16 MB Flash / 8 MB PSRAM).
+`[env:S3_N16R8]`, board `esp32s3_n16r8` (16 MB Flash / 8 MB PSRAM).
 
 Проект: **YoRadio LVGL** — https://github.com/Witaliy76/Yoradio_lvgl
-Версия: `0.9.434m-r2-lvgl-beta.3.01` (5 октября 2026).
-Source commit: `40a8f41519e787a17215807cefaf6dd89ba28530`.
-Firmware source commit: `40a8f41519e787a17215807cefaf6dd89ba28530`.
-Статус: финальный пакет beta.3; физическая проверка на устройстве после последних RC-изменений не выполнялась.
+Версия: `0.9.434m-r2-lvgl-beta.3.10` (27 декабря 2026).
+Source commit: `cee28d650b624a032c4d6c50acb1eab77eb74506`.
+Firmware source commit: `cee28d650b624a032c4d6c50acb1eab77eb74506`.
+Статус: снимок night_build; сборка и образ LittleFS проверены, физическая проверка именно этих бинарников не выполнялась.
 Файловая система: **LittleFS**.
 
 Выберите ровно одну языковую папку — [`RU/`](RU/), [`EN/`](EN/), [`PL/`](PL/) или [`SK/`](SK/)
@@ -18,7 +18,7 @@ Firmware source commit: `40a8f41519e787a17215807cefaf6dd89ba28530`.
 
 ### A. FULL INITIAL FLASH — полная прошивка с нуля
 
-Карта адресов подтверждена сборкой `pio run -e 4848S040` + `pio run -e 4848S040 -t buildfs`,
+Карта адресов подтверждена сборкой `pio run -e S3_N16R8` + `pio run -e S3_N16R8 -t buildfs`,
 таблицей `partition_16MB_ota_largefs.csv` и flash-аргументами платформы pioarduino
 (`framework-arduinoespressif32/tools/pioarduino-build.py`).
 
@@ -93,7 +93,7 @@ Web UI / assets / AI prompt. Для первого полного програм
 ```
 esptool.py --chip esp32s3 --port <PORT> --baud 921600 \
   --before default_reset --after hard_reset \
-  write_flash -z --flash_mode qio --flash_freq 80m --flash_size 16MB \
+  write_flash -z --flash_mode keep --flash_freq keep --flash_size keep \
   0x0000 bootloader.bin \
   0x8000 partitions.bin \
   0xe000 boot_app0.bin \
@@ -120,14 +120,14 @@ esptool.py --chip esp32s3 --port <PORT> --baud 921600 \
 
 ## English section
 
-Board: **ESP32-4848S040** (ST7701S RGB, 480×480, 4.0"), PlatformIO `[env:4848S040]`,
+Board: **ESP32-4848S040** (ST7701S RGB, 480×480, 4.0"), PlatformIO `[env:S3_N16R8]`,
 board `esp32s3_n16r8` (16 MB Flash / 8 MB PSRAM).
 
 Project: **YoRadio LVGL** — https://github.com/Witaliy76/Yoradio_lvgl
-Version: `0.9.434m-r2-lvgl-beta.3.01` (2026-10-05).
-Source commit: `40a8f41519e787a17215807cefaf6dd89ba28530`.
-Firmware source commit: `40a8f41519e787a17215807cefaf6dd89ba28530`.
-Status: final beta.3 package; physical device smoke after latest RC changes not performed (device unavailable).
+Version: `0.9.434m-r2-lvgl-beta.3.10` (2026-12-27).
+Source commit: `cee28d650b624a032c4d6c50acb1eab77eb74506`.
+Firmware source commit: `cee28d650b624a032c4d6c50acb1eab77eb74506`.
+Status: night_build snapshot; build and LittleFS image verified, these exact binaries have not been tested on hardware.
 Filesystem: **LittleFS**.
 
 Pick exactly one language folder — `RU/`, `EN/`, `PL/`, or `SK/` — and flash only
