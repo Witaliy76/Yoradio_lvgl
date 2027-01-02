@@ -16,7 +16,8 @@ DfeLink& stub_link();  // no wire: the module never answers / без прово�
 
 bool begin(AsyncWebServer& server, const Config& config);
 void loop();
-void suspend();  // before a firmware update / перед обновлением прошивки
-void resume();
+// Call once when a firmware upload starts. The bridge opens again when this request ends, even if cut.
+// Вызвать один раз в начале загрузки прошивки. Мост откроется, когда запрос закончится, даже обрывом.
+void suspend_for(AsyncWebServerRequest* update);
 
 }  // namespace dfe_bridge

@@ -281,7 +281,7 @@ void handleUpdate(AsyncWebServerRequest *request, String filename, size_t index,
   if (!index) {
     sm::suspendForOta();
 #if DFE_BRIDGE_ENABLE
-    dfe_bridge::suspend();
+    dfe_bridge::suspend_for(request);
 #endif
     int target = (request->getParam("updatetarget", true)->value() == "spiffs") ? U_SPIFFS : U_FLASH;
     Serial.printf("Update Start: %s\n", filename.c_str());
@@ -290,9 +290,6 @@ void handleUpdate(AsyncWebServerRequest *request, String filename, size_t index,
     if (!Update.begin(UPDATE_SIZE_UNKNOWN, target)) {
       Update.printError(Serial);
       sm::resumeAfterOta();
-#if DFE_BRIDGE_ENABLE
-      dfe_bridge::resume();
-#endif
       request->send(200, "text/html", updateError());
       return;
     }
@@ -301,9 +298,6 @@ void handleUpdate(AsyncWebServerRequest *request, String filename, size_t index,
     if (Update.write(data, len) != len) {
       Update.printError(Serial);
       sm::resumeAfterOta();
-#if DFE_BRIDGE_ENABLE
-      dfe_bridge::resume();
-#endif
       request->send(200, "text/html", updateError());
       return;
     }
@@ -312,15 +306,9 @@ void handleUpdate(AsyncWebServerRequest *request, String filename, size_t index,
     if (Update.end(true)) {
       Serial.printf("Update Success: %uB\n", index + len);
       sm::resumeAfterOta();
-#if DFE_BRIDGE_ENABLE
-      dfe_bridge::resume();
-#endif
     } else {
       Update.printError(Serial);
       sm::resumeAfterOta();
-#if DFE_BRIDGE_ENABLE
-      dfe_bridge::resume();
-#endif
       request->send(200, "text/html", updateError());
     }
   }

@@ -4,8 +4,13 @@
 #include <Arduino.h>
 #include <esp_heap_caps.h>
 
-extern const uint8_t page_start[] asm("_binary_dfe_page_html_gz_start");
-extern const uint8_t page_end[] asm("_binary_dfe_page_html_gz_end");
+// The name depends on how the project embeds the file. See README.md.
+// Имя зависит от способа вшивания. См. README.md.
+#ifndef DFE_PAGE_SYMBOL
+#define DFE_PAGE_SYMBOL "_binary_dfe_page_html_gz"
+#endif
+extern const uint8_t page_start[] asm(DFE_PAGE_SYMBOL "_start");
+extern const uint8_t page_end[] asm(DFE_PAGE_SYMBOL "_end");
 
 namespace dfe_bridge {
 namespace {
@@ -99,8 +104,10 @@ void loop() {
   if (len) page->binary(batch, len);
 }
 
-void suspend() { pipe.suspend(true); }
-void resume() { pipe.suspend(false); }
+void suspend_for(AsyncWebServerRequest* update) {
+  pipe.suspend(true);
+  update->onDisconnect([] { pipe.suspend(false); });
+}
 
 }  // namespace dfe_bridge
 #endif
