@@ -17,6 +17,8 @@ file(GLOB_RECURSE app_sources
 # This reader is compiled into the fatfs library, where FILINFO is overridden.
 # Этот reader собирается в библиотеку fatfs, где переопределён FILINFO.
 list(FILTER app_sources EXCLUDE REGEX "fatfs_dir_read\\.c$")
+# PC test of the DFE pipe. / Проверка трубы DFE на ПК.
+list(FILTER app_sources EXCLUDE REGEX "dfe_bridge/test/")
 
 idf_component_register(
     SRCS ${app_sources}
@@ -159,3 +161,7 @@ target_add_binary_data(${COMPONENT_LIB}
     "src/lvgl_ui/fonts/yoradio_tabler.ttf"
     BINARY
     RENAME_TO "src_src_lvgl_ui_fonts_yoradio_tabler_ttf")
+
+# DFE page. The linker takes it only when DFE_BRIDGE_ENABLE refers to it.
+# Страница DFE. Попадает в программу, только если на неё ссылается DFE_BRIDGE_ENABLE.
+target_add_binary_data(${COMPONENT_LIB} "src/dfe_bridge/dfe_page.html.gz" BINARY RENAME_TO "dfe_page_html_gz")

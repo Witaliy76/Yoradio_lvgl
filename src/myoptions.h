@@ -326,4 +326,15 @@
 // 0 = релиз (только важные логи), 1 = отладка (все логи)
 #define AI_LAYER_DEBUG 0
 #define YORADIO_PPM_PCM_TELEMETRY_DIAG 0
+/* ===============================================
+   DFE MODULE PAGE (experiment) / СТРАНИЦА МОДУЛЯ DFE (проба)
+   =============================================== */
+// 1 = page /dfe and byte pipe /dfews, without a wire yet. See src/src/dfe_bridge/README.md.
+// 1 = страница /dfe и труба /dfews, пока без провода. См. src/src/dfe_bridge/README.md.
+#ifndef DFE_BRIDGE_ENABLE
+#define DFE_BRIDGE_ENABLE 0
+#endif
+#define DFE_BRIDGE_USER     "dfe"
+#define DFE_BRIDGE_PASSWORD ""        // empty: no login / пусто: без входа
+
 #endif
