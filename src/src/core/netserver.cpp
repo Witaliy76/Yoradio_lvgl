@@ -29,6 +29,9 @@
 #include "user_ttf.h"
 #include "../ai/ai_subsystem.h"
 #include "../ai/ai_log.h"  // AI Layer logging macros
+#if DFE_BRIDGE_ENABLE
+#include "../dfe_bridge/dfe_bridge.h"
+#endif
 
 namespace {
 void bgTryFinalizePending();
@@ -179,6 +182,10 @@ bool NetServer::begin(bool quiet) {
     // E36FS3a: unified multipart completion for emptyFS bootstrap / единый completion для POST /.
     webserver.on("/", HTTP_POST, handleWebUploadComplete, handleUploadWeb);
   }else{
+#if DFE_BRIDGE_ENABLE
+    // DFE module page; before "/" so that nothing catches /dfe. / Страница модуля DFE, раньше "/".
+    dfe_bridge::begin(webserver, {dfe_bridge::stub_link(), DFE_BRIDGE_USER, DFE_BRIDGE_PASSWORD});
+#endif
     /* /bg_status BEFORE HTTP_ANY "/" — catch-all can swallow GET /bg_status and never send() → 500 */
     webserver.on("/bg_status", HTTP_GET, handleBgStatusHttp);
     webserver.on("/", HTTP_ANY, handleHTTPArgs);
@@ -273,6 +280,9 @@ void NetServer::beginUpdate(AsyncWebServerRequest *request) {
 void handleUpdate(AsyncWebServerRequest *request, String filename, size_t index, uint8_t *data, size_t len, bool final) {
   if (!index) {
     sm::suspendForOta();
+#if DFE_BRIDGE_ENABLE
+    dfe_bridge::suspend_for(request);
+#endif
     int target = (request->getParam("updatetarget", true)->value() == "spiffs") ? U_SPIFFS : U_FLASH;
     Serial.printf("Update Start: %s\n", filename.c_str());
     player.sendCommand({PR_STOP, 0});
@@ -797,6 +807,9 @@ void NetServer::loop() {
     sm::systemRestart();
   }
   websocket.cleanupClients();
+#if DFE_BRIDGE_ENABLE
+  dfe_bridge::loop();
+#endif
   bgTryFinalizePending();
   switch (importRequest) {
     case IMPL:    importPlaylist();  importRequest = IMDONE; break;
